@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build better AI prompts with 12 techniques and 60 practical examples. Works offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Prompt Generator</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="techniques.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span> AI Prompt Generator</a>
+<nav aria-label="Main"><a href="#generator">Generator</a><a href="#library">Examples</a><a href="#guide">Technique guide</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero" aria-labelledby="title">
+<p class="eyebrow">THE PROMPT WORKBENCH</p>
+<h1 id="title">Build a better<br><em>AI prompt.</em></h1>
+<p class="intro">Choose from 12 prompting techniques, start with an example, and shape a prompt you can use in any AI chat.</p>
+<a class="jump" href="#library">Explore 60 examples</a>
+</section>
+<div class="section-heading" id="generator"><h2>Prompt builder</h2><span class="local">● &nbsp; Private by design</span></div>
+<div class="workspace">
+<section class="card editor" aria-label="Prompt inputs">
+<div class="card-heading"><h3>Configure your prompt</h3><button class="plain" id="reset" type="button">Reset</button></div>
+<div class="switch" role="group" aria-label="Prompt mode"><button type="button" data-mode="beginner" aria-pressed="true">Beginner</button><button type="button" data-mode="advanced" aria-pressed="false">Advanced</button></div>
+<label for="technique">Prompting technique</label>
+<div class="select-wrap"><select id="technique"></select></div>
+<p class="hint" id="purpose"></p>
+<div id="fields"></div>
+</section>
+<section class="card preview" aria-labelledby="preview-title">
+<div class="card-heading"><h3 id="preview-title">Generated prompt</h3><span class="live">● &nbsp; Live preview</span></div>
+<div class="score"><div><strong>Completeness</strong><output id="score">0%</output></div><progress id="progress" max="100" value="0" aria-label="Prompt completeness"></progress><p class="hint" id="score-help"></p></div>
+<label for="result" class="sr-only">Generated prompt text</label>
+<textarea id="result" readonly rows="12" placeholder="Your prompt will appear as you fill in the fields."></textarea>
+<div class="copy-row"><span id="status" role="status"></span><button type="button" id="copy" class="primary" disabled>Copy prompt</button></div>
+</section>
+</div>
+<section id="library" class="lower" aria-labelledby="library-title">
+<div class="section-heading"><h2 id="library-title">Example library</h2><span class="count" id="example-count"></span></div>
+<p class="section-note">Select an example to load it into the builder and make it your own.</p>
+<div class="filters"><div><label for="search">Search examples</label><input id="search" type="search" placeholder="Search by task or keyword"></div><div><label for="filter">Filter by technique</label><div class="select-wrap"><select id="filter"><option value="">All techniques</option></select></div></div></div>
+<div id="examples" class="examples"></div>
+</section>
+<section id="guide" class="lower" aria-labelledby="guide-title">
+<div class="section-heading"><h2 id="guide-title">Technique guide</h2></div>
+<p class="section-note">Use these tables to pick a technique for the job and see how to apply it.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Technique purpose table"><table><caption>Purpose and best fit</caption><thead><tr><th scope="col">Technique</th><th scope="col">Purpose</th><th scope="col">When to use it</th></tr></thead><tbody id="purpose-table"></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Technique usage table"><table><caption>How to use each technique</caption><thead><tr><th scope="col">Technique</th><th scope="col">Usage</th></tr></thead><tbody id="usage-table"></tbody></table></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>AI Prompt Generator</strong><p>Your inputs stay in this tab. The site sends no input to a server and stores no drafts. Copying puts the prompt on your device clipboard.</p></div></footer>
+</body>
+</html>
